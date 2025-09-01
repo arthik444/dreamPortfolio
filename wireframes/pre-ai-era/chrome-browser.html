@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chrome Browser Wireframe - Pre-AI Era</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .wireframe-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* Chrome Browser Wireframe */
+        .chrome-window {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .chrome-titlebar {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #f1f3f4 100%);
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            border-bottom: 1px solid #dadce0;
+            position: relative;
+        }
+        
+        .chrome-titlebar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent 0%, #dadce0 20%, #dadce0 80%, transparent 100%);
+        }
+        
+        .chrome-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .chrome-btn {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .chrome-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .chrome-btn.close { 
+            background: #ff5f57; 
+        }
+        
+        .chrome-btn.minimize { 
+            background: #ffbd2e; 
+        }
+        
+        .chrome-btn.maximize { 
+            background: #28ca42; 
+        }
+        
+        .chrome-toolbar {
+            background: #ffffff;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 12px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .chrome-nav-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .nav-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .nav-btn:hover {
+            background: #e8eaed;
+        }
+        
+        .nav-btn::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+        }
+        
+        .nav-btn:first-child::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-btn:nth-child(2)::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-btn:last-child::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .chrome-address-bar {
+            flex: 1;
+            height: 32px;
+            background: #f1f3f4;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .chrome-address-bar:hover {
+            background: #e8eaed;
+        }
+        
+        .chrome-address-bar:focus-within {
+            background: #ffffff;
+            border-color: #1a73e8;
+            box-shadow: 0 2px 8px rgba(26, 115, 232, 0.2);
+        }
+        
+        .address-icon {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 2px;
+            position: relative;
+        }
+        
+        .address-icon::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: #ffffff;
+            border-radius: 1px;
+        }
+        
+        .address-text {
+            flex: 1;
+            color: #5f6368;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .chrome-extensions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .extension-icon {
+            width: 20px;
+            height: 20px;
+            background: #f1f3f4;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .extension-icon:hover {
+            background: #e8eaed;
+        }
+        
+        .profile-icon {
+            width: 24px;
+            height: 24px;
+            background: #1a73e8;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .profile-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .chrome-tabs {
+            background: #ffffff;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 2px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .tab {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 120px;
+            max-width: 200px;
+            gap: 8px;
+            border: 1px solid transparent;
+            border-bottom: none;
+        }
+        
+        .tab.active {
+            background: #ffffff;
+            border-color: #e8eaed;
+        }
+        
+        .tab:hover {
+            background: #f1f3f4;
+        }
+        
+        .tab-icon {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        
+        .tab-title {
+            flex: 1;
+            color: #5f6368;
+            font-size: 13px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .tab-close:hover {
+            background: #202124;
+        }
+        
+        .tab-close::after {
+            content: '×';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .new-tab {
+            width: 24px;
+            height: 24px;
+            background: #f1f3f4;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: #5f6368;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .new-tab:hover {
+            background: #e8eaed;
+        }
+        
+        .chrome-content {
+            background: #ffffff;
+            min-height: 400px;
+        }
+        
+        /* Stack Overflow Content */
+        .so-header {
+            background: #f8f9fa;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .so-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #f48024;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .logo-text {
+            color: #0c0d0e;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .so-search {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 24px;
+            height: 36px;
+            background: #ffffff;
+            border: 1px solid #e8eaed;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+        
+        .search-icon {
+            color: #6a737c;
+            font-size: 16px;
+        }
+        
+        .search-placeholder {
+            flex: 1;
+            color: #6a737c;
+            font-size: 14px;
+        }
+        
+        .so-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 24px;
+            height: 24px;
+            background: #1a73e8;
+            border-radius: 50%;
+        }
+        
+        .user-name {
+            color: #0c0d0e;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .so-nav {
+            background: #ffffff;
+            padding: 0 24px;
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .nav-item {
+            padding: 12px 0;
+            color: #6a737c;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-item:hover {
+            color: #0c0d0e;
+        }
+        
+        .nav-item.active {
+            color: #0c0d0e;
+            border-bottom-color: #f48024;
+        }
+        
+        .so-main {
+            padding: 24px;
+        }
+        
+        .question-section {
+            max-width: 800px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .question-title {
+            color: #0c0d0e;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .action-btn {
+            background: #0a95ff;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            background: #0074cc;
+        }
+        
+        .question-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            color: #6a737c;
+            font-size: 13px;
+        }
+        
+        .meta-item strong {
+            color: #0c0d0e;
+        }
+        
+        .question-content {
+            background: #ffffff;
+            border: 1px solid #e8eaed;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        
+        .question-text {
+            color: #0c0d0e;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .question-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #e1ecf4;
+            color: #39739d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .wireframe-container {
+                padding: 20px;
+            }
+            
+            .wireframe-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .chrome-window {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .chrome-titlebar {
+                height: 28px;
+                padding: 0 8px;
+            }
+            
+            .chrome-btn {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .chrome-toolbar {
+                height: 40px;
+                padding: 0 8px;
+            }
+            
+            .nav-btn {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .chrome-address-bar {
+                height: 32px;
+                font-size: 14px;
+            }
+            
+            .address-icon {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .chrome-tabs {
+                height: 36px;
+                padding: 0 8px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .chrome-tabs::-webkit-scrollbar {
+                height: 4px;
+            }
+            
+            .chrome-tabs::-webkit-scrollbar-track {
+                background: #f1f3f4;
+            }
+            
+            .chrome-tabs::-webkit-scrollbar-thumb {
+                background: #dadce0;
+                border-radius: 2px;
+            }
+            
+            .tab {
+                padding: 8px 12px;
+                height: 32px;
+                font-size: 13px;
+                flex-shrink: 0;
+                min-width: 120px;
+            }
+            
+            .tab-icon {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .tab-close {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .new-tab {
+                width: 24px;
+                height: 24px;
+            }
+            
+            .so-header {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .so-search {
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .so-nav {
+                padding: 0 16px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .nav-item {
+                flex-shrink: 0;
+                padding: 8px 12px;
+            }
+            
+            .so-main {
+                padding: 16px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .question-title {
+                font-size: 18px;
+            }
+            
+            .question-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .wireframe-container {
+                padding: 10px;
+            }
+            
+            .wireframe-title {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .chrome-titlebar {
+                height: 24px;
+                padding: 0 6px;
+            }
+            
+            .chrome-btn {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .chrome-toolbar {
+                height: 36px;
+                padding: 0 6px;
+            }
+            
+            .nav-btn {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .chrome-address-bar {
+                height: 28px;
+                font-size: 13px;
+            }
+            
+            .address-icon {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .chrome-tabs {
+                height: 32px;
+                padding: 0 6px;
+            }
+            
+            .tab {
+                padding: 6px 10px;
+                height: 28px;
+                font-size: 12px;
+                min-width: 100px;
+            }
+            
+            .tab-icon {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .tab-close {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .new-tab {
+                width: 20px;
+                height: 20px;
+                font-size: 14px;
+            }
+            
+            .so-header {
+                padding: 8px 12px;
+            }
+            
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 16px;
+            }
+            
+            .logo-text {
+                font-size: 16px;
+            }
+            
+            .so-search {
+                height: 32px;
+                padding: 0 8px;
+            }
+            
+            .search-icon {
+                font-size: 14px;
+            }
+            
+            .search-placeholder {
+                font-size: 13px;
+            }
+            
+            .user-avatar {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .user-name {
+                font-size: 13px;
+            }
+            
+            .so-nav {
+                padding: 0 12px;
+            }
+            
+            .nav-item {
+                padding: 6px 8px;
+                font-size: 13px;
+            }
+            
+            .so-main {
+                padding: 12px;
+            }
+            
+            .question-title {
+                font-size: 16px;
+            }
+            
+            .action-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .question-meta {
+                font-size: 12px;
+            }
+            
+            .question-content {
+                padding: 16px;
+            }
+            
+            .question-text {
+                font-size: 14px;
+            }
+            
+            .tag {
+                padding: 3px 6px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="wireframe-title">Chrome Browser Wireframe - Pre-AI Era</h1>
+        
+        <div class="chrome-window">
+            <div class="chrome-titlebar">
+                <div class="chrome-controls">
+                    <div class="chrome-btn close"></div>
+                    <div class="chrome-btn minimize"></div>
+                    <div class="chrome-btn maximize"></div>
+                </div>
+            </div>
+            
+            <div class="chrome-toolbar">
+                <div class="chrome-nav-buttons">
+                    <div class="nav-btn"></div>
+                    <div class="nav-btn"></div>
+                    <div class="nav-btn"></div>
+                </div>
+                <div class="chrome-address-bar">
+                    <div class="address-icon"></div>
+                    <div class="address-text">stackoverflow.com/questions/123456</div>
+                </div>
+                <div class="chrome-extensions">
+                    <div class="extension-icon"></div>
+                    <div class="extension-icon"></div>
+                    <div class="profile-icon"></div>
+                </div>
+            </div>
+            
+            <div class="chrome-tabs">
+                <div class="tab active">
+                    <div class="tab-icon"></div>
+                    <div class="tab-title">Stack Overflow - How to optimize...</div>
+                    <div class="tab-close"></div>
+                </div>
+                <div class="tab">
+                    <div class="tab-icon"></div>
+                    <div class="tab-title">GitHub</div>
+                    <div class="tab-close"></div>
+                </div>
+                <div class="tab new-tab">+</div>
+            </div>
+            
+            <div class="chrome-content">
+                <div class="so-header">
+                    <div class="so-logo">
+                        <div class="logo-icon">S</div>
+                        <div class="logo-text">Stack Overflow</div>
+                    </div>
+                    <div class="so-search">
+                        <div class="search-icon">🔍</div>
+                        <div class="search-placeholder">Search...</div>
+                    </div>
+                    <div class="so-user">
+                        <div class="user-avatar"></div>
+                        <div class="user-name">Developer</div>
+                    </div>
+                </div>
+                
+                <div class="so-nav">
+                    <div class="nav-item active">Questions</div>
+                    <div class="nav-item">Tags</div>
+                    <div class="nav-item">Users</div>
+                    <div class="nav-item">Companies</div>
+                </div>
+                
+                <div class="so-main">
+                    <div class="question-section">
+                        <div class="question-header">
+                            <div class="question-title">How to optimize React app performance?</div>
+                            <div class="question-actions">
+                                <div class="action-btn">Ask Question</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question-meta">
+                            <div class="meta-item">Asked <strong>2 hours ago</strong></div>
+                            <div class="meta-item">Modified <strong>1 hour ago</strong></div>
+                            <div class="meta-item">Viewed <strong>15 times</strong></div>
+                        </div>
+                        
+                        <div class="question-content">
+                            <div class="question-text">
+                                I'm working on a React application and I'm experiencing performance issues. 
+                                The app is getting slower as the data grows. What are the best practices 
+                                for optimizing React performance?
+                            </div>
+                            
+                            <div class="question-tags">
+                                <div class="tag">react</div>
+                                <div class="tag">performance</div>
+                                <div class="tag">optimization</div>
+                                <div class="tag">javascript</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

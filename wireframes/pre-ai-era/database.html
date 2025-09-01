@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Database Management Wireframes - Pre-AI Era</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .wireframe-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .database-container {
+            margin-bottom: 40px;
+        }
+        
+        .database-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #007acc;
+        }
+        
+        .mysql-window {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .mongodb-window {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 1px solid #333333;
+        }
+        
+        .mysql-window .db-titlebar {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .mongodb-window .db-titlebar {
+            background: linear-gradient(to bottom, #2d2d30 0%, #1e1e1e 100%);
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        
+        .db-controls {
+            display: flex;
+            gap: 8px;
+            margin-right: 16px;
+        }
+        
+        .db-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .db-btn.close {
+            background: #ff5f57;
+        }
+        
+        .db-btn.minimize {
+            background: #ffbd2e;
+        }
+        
+        .db-btn.maximize {
+            background: #28ca42;
+        }
+        
+        .db-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .mysql-window .db-title {
+            color: #495057;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: auto;
+        }
+        
+        .mongodb-window .db-title {
+            color: #cccccc;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: auto;
+        }
+        
+        .mysql-window .db-menu {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .mongodb-window .db-menu {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .mysql-window .menu-item {
+            color: #495057;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+        
+        .mysql-window .menu-item:hover {
+            background: #e9ecef;
+            color: #212529;
+        }
+        
+        .mongodb-window .menu-item {
+            color: #cccccc;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+        
+        .mongodb-window .menu-item:hover {
+            background: #2a2d2e;
+            color: #ffffff;
+        }
+        
+        .db-content {
+            display: flex;
+            height: 500px;
+        }
+        
+        .mysql-window .db-sidebar {
+            width: 280px;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            display: flex;
+        }
+        
+        .mongodb-window .db-sidebar {
+            width: 280px;
+            background: #252526;
+            border-right: 1px solid #3c3c3c;
+            display: flex;
+        }
+        
+        .mysql-window .db-nav {
+            width: 48px;
+            background: #e9ecef;
+            border-right: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .mongodb-window .db-nav {
+            width: 48px;
+            background: #333333;
+            border-right: 1px solid #3c3c3c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .db-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mysql-window .db-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #dee2e6;
+            background: #ffffff;
+        }
+        
+        .mongodb-window .db-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #3c3c3c;
+            background: #1e1e1e;
+        }
+        
+        .mysql-window .db-title {
+            color: #495057;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .mongodb-window .db-title {
+            color: #cccccc;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .schema-tree, .database-tree {
+            flex: 1;
+            padding: 8px 0;
+        }
+        
+        .mysql-window .schema-item, .mysql-window .database-item, .mysql-window .table-item, .mysql-window .collection-item {
+            display: flex;
+            align-items: center;
+            padding: 4px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #495057;
+            font-size: 13px;
+        }
+        
+        .mongodb-window .schema-item, .mongodb-window .database-item, .mongodb-window .table-item, .mongodb-window .collection-item {
+            display: flex;
+            align-items: center;
+            padding: 4px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #cccccc;
+            font-size: 13px;
+        }
+        
+        .mysql-window .schema-item:hover, .mysql-window .database-item:hover, .mysql-window .table-item:hover, .mysql-window .collection-item:hover {
+            background: #e9ecef;
+        }
+        
+        .mongodb-window .schema-item:hover, .mongodb-window .database-item:hover, .mongodb-window .table-item:hover, .mongodb-window .collection-item:hover {
+            background: #2a2d2e;
+        }
+        
+        .schema-icon, .database-icon, .table-icon, .collection-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .schema-name, .database-name, .table-name, .collection-name {
+            flex: 1;
+        }
+        
+        .schema-toggle, .database-toggle {
+            font-size: 10px;
+            color: #6c757d;
+        }
+        
+        .collection-count {
+            font-size: 11px;
+            color: #6c757d;
+            margin-left: 8px;
+        }
+        
+        .mysql-window .db-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+        
+        .mongodb-window .db-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1e1e1e;
+        }
+        
+        .mysql-window .db-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .mongodb-window .db-tabs {
+            display: flex;
+            background: #2d2d30;
+            border-bottom: 1px solid #3c3c3c;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .db-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .db-tabs::-webkit-scrollbar-track {
+            background: #f8f9fa;
+        }
+        
+        .db-tabs::-webkit-scrollbar-thumb {
+            background: #dee2e6;
+            border-radius: 2px;
+        }
+        
+        .mysql-window .db-tab {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+        
+        .mongodb-window .db-tab {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: #2d2d30;
+            border-right: 1px solid #3c3c3c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+        
+        .mysql-window .db-tab.active {
+            background: #ffffff;
+            border-bottom: 2px solid #007acc;
+        }
+        
+        .mongodb-window .db-tab.active {
+            background: #1e1e1e;
+            border-bottom: 2px solid #007acc;
+        }
+        
+        .mysql-window .db-tab:hover {
+            background: #e9ecef;
+        }
+        
+        .mongodb-window .db-tab:hover {
+            background: #3c3c3c;
+        }
+        
+        .mysql-window .db-editor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+        
+        .mongodb-window .db-editor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1e1e1e;
+        }
+        
+        .query-editor {
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .mysql-window .query-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .mongodb-window .query-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        
+        .mysql-window .query-title {
+            color: #495057;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .mongodb-window .query-title {
+            color: #cccccc;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .query-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            background: #007acc;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            background: #0056b3;
+        }
+        
+        .mysql-window .query-content {
+            padding: 12px 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            background: #f8f9fa;
+        }
+        
+        .mongodb-window .query-content {
+            padding: 12px 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            background: #1e1e1e;
+        }
+        
+        .mysql-window .query-line {
+            color: #495057;
+            margin-bottom: 2px;
+        }
+        
+        .mongodb-window .query-line {
+            color: #d4d4d4;
+            margin-bottom: 2px;
+        }
+        
+        .sql-keyword {
+            color: #d63384;
+            font-weight: 600;
+        }
+        
+        .sql-identifier {
+            color: #0d6efd;
+        }
+        
+        .sql-string {
+            color: #198754;
+        }
+        
+        .json-keyword {
+            color: #d63384;
+            font-weight: 600;
+        }
+        
+        .json-identifier {
+            color: #0d6efd;
+        }
+        
+        .json-function {
+            color: #fd7e14;
+        }
+        
+        .json-property {
+            color: #6f42c1;
+        }
+        
+        .json-string {
+            color: #198754;
+        }
+        
+        .json-number {
+            color: #0d6efd;
+        }
+        
+        .result-table, .result-documents {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .table-header, .documents-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .table-title, .documents-title {
+            color: #495057;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .table-info, .documents-info {
+            color: #6c757d;
+            font-size: 11px;
+        }
+        
+        .table-content {
+            flex: 1;
+            overflow: auto;
+        }
+        
+        .table-row {
+            display: flex;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .table-row.header {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .table-cell {
+            padding: 8px 12px;
+            border-right: 1px solid #dee2e6;
+            font-size: 12px;
+            color: #495057;
+            min-width: 80px;
+        }
+        
+        .table-cell:last-child {
+            border-right: none;
+        }
+        
+        .documents-content {
+            flex: 1;
+            padding: 16px;
+            overflow: auto;
+        }
+        
+        .document-item {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+        
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .document-id {
+            color: #6c757d;
+            font-size: 11px;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+        
+        .document-content {
+            padding: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .json-line {
+            color: #495057;
+            margin-bottom: 1px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .wireframe-container {
+                padding: 20px;
+            }
+            
+            .wireframe-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .database-container {
+                margin-bottom: 30px;
+            }
+            
+            .database-title {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+            
+            .mysql-window, .mongodb-window {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .db-content {
+                height: 400px;
+                flex-direction: column;
+            }
+            
+            .mysql-window .db-sidebar, .mongodb-window .db-sidebar {
+                width: 100%;
+                height: 150px;
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+                flex-direction: column;
+            }
+            
+            .mysql-window .db-nav, .mongodb-window .db-nav {
+                width: 100%;
+                height: 40px;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 6px 0;
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+            
+            .db-content-area {
+                flex: 1;
+            }
+            
+            .mysql-window .db-header, .mongodb-window .db-header {
+                padding: 6px 8px;
+            }
+            
+            .mysql-window .db-title, .mongodb-window .db-title {
+                font-size: 10px;
+            }
+            
+            .schema-tree, .database-tree {
+                padding: 2px 0;
+            }
+            
+            .mysql-window .schema-item, .mysql-window .database-item, .mysql-window .table-item, .mysql-window .collection-item,
+            .mongodb-window .schema-item, .mongodb-window .database-item, .mongodb-window .table-item, .mongodb-window .collection-item {
+                padding: 1px 6px 1px 16px;
+                font-size: 12px;
+            }
+            
+            .schema-icon, .database-icon, .table-icon, .collection-icon {
+                width: 14px;
+                height: 14px;
+                margin-right: 4px;
+            }
+            
+            .mysql-window .db-main, .mongodb-window .db-main {
+                height: 250px;
+            }
+            
+            .mysql-window .db-tabs, .mongodb-window .db-tabs {
+                height: 32px;
+                padding: 0 8px;
+            }
+            
+            .mysql-window .db-tab, .mongodb-window .db-tab {
+                padding: 6px 12px;
+                height: 28px;
+                font-size: 12px;
+                min-width: 100px;
+            }
+            
+            .mysql-window .db-editor, .mongodb-window .db-editor {
+                flex-direction: column;
+            }
+            
+            .query-editor {
+                border-bottom: none;
+                border-right: 1px solid #dee2e6;
+            }
+            
+            .mysql-window .query-header, .mongodb-window .query-header {
+                padding: 6px 8px;
+            }
+            
+            .mysql-window .query-title, .mongodb-window .query-title {
+                font-size: 11px;
+            }
+            
+            .mysql-window .query-content, .mongodb-window .query-content {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+            
+            .result-table, .result-documents {
+                flex: 1;
+            }
+            
+            .table-header, .documents-header {
+                padding: 6px 8px;
+            }
+            
+            .table-title, .documents-title {
+                font-size: 11px;
+            }
+            
+            .table-info, .documents-info {
+                font-size: 10px;
+            }
+            
+            .table-cell {
+                padding: 4px 6px;
+                font-size: 10px;
+                min-width: 60px;
+            }
+            
+            .documents-content {
+                padding: 8px;
+            }
+            
+            .document-item {
+                margin-bottom: 8px;
+            }
+            
+            .document-header {
+                padding: 6px 8px;
+            }
+            
+            .document-id {
+                font-size: 10px;
+            }
+            
+            .document-content {
+                padding: 8px;
+                font-size: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .wireframe-container {
+                padding: 10px;
+            }
+            
+            .wireframe-title {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .database-container {
+                margin-bottom: 20px;
+            }
+            
+            .database-title {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+            
+            .db-content {
+                height: 350px;
+            }
+            
+            .mysql-window .db-sidebar, .mongodb-window .db-sidebar {
+                height: 120px;
+            }
+            
+            .mysql-window .db-nav, .mongodb-window .db-nav {
+                height: 36px;
+                padding: 4px 0;
+            }
+            
+            .mysql-window .db-header, .mongodb-window .db-header {
+                padding: 4px 6px;
+            }
+            
+            .mysql-window .db-title, .mongodb-window .db-title {
+                font-size: 9px;
+            }
+            
+            .mysql-window .schema-item, .mysql-window .database-item, .mysql-window .table-item, .mysql-window .collection-item,
+            .mongodb-window .schema-item, .mongodb-window .database-item, .mongodb-window .table-item, .mongodb-window .collection-item {
+                padding: 1px 4px 1px 12px;
+                font-size: 11px;
+            }
+            
+            .schema-icon, .database-icon, .table-icon, .collection-icon {
+                width: 12px;
+                height: 12px;
+                margin-right: 3px;
+            }
+            
+            .mysql-window .db-main, .mongodb-window .db-main {
+                height: 230px;
+            }
+            
+            .mysql-window .db-tabs, .mongodb-window .db-tabs {
+                height: 28px;
+                padding: 0 6px;
+            }
+            
+            .mysql-window .db-tab, .mongodb-window .db-tab {
+                padding: 4px 8px;
+                height: 24px;
+                font-size: 11px;
+                min-width: 80px;
+            }
+            
+            .mysql-window .query-header, .mongodb-window .query-header {
+                padding: 4px 6px;
+            }
+            
+            .mysql-window .query-title, .mongodb-window .query-title {
+                font-size: 10px;
+            }
+            
+            .mysql-window .query-content, .mongodb-window .query-content {
+                padding: 4px 6px;
+                font-size: 10px;
+            }
+            
+            .table-header, .documents-header {
+                padding: 4px 6px;
+            }
+            
+            .table-title, .documents-title {
+                font-size: 10px;
+            }
+            
+            .table-info, .documents-info {
+                font-size: 9px;
+            }
+            
+            .table-cell {
+                padding: 2px 4px;
+                font-size: 9px;
+                min-width: 50px;
+            }
+            
+            .documents-content {
+                padding: 6px;
+            }
+            
+            .document-item {
+                margin-bottom: 6px;
+            }
+            
+            .document-header {
+                padding: 4px 6px;
+            }
+            
+            .document-id {
+                font-size: 9px;
+            }
+            
+            .document-content {
+                padding: 6px;
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="wireframe-title">Database Management Wireframes - Pre-AI Era</h1>
+        
+        <!-- SQL Database Interface -->
+        <div class="database-container">
+            <h3 class="database-title">MySQL Workbench - SQL Database</h3>
+            <div class="mysql-window">
+                <div class="db-titlebar">
+                    <div class="db-controls">
+                        <div class="db-btn close"></div>
+                        <div class="db-btn minimize"></div>
+                        <div class="db-btn maximize"></div>
+                    </div>
+                    <div class="db-title">MySQL Workbench</div>
+                    <div class="db-menu">
+                        <div class="menu-item">File</div>
+                        <div class="menu-item">Edit</div>
+                        <div class="menu-item">Database</div>
+                        <div class="menu-item">Query</div>
+                        <div class="menu-item">Server</div>
+                        <div class="menu-item">Help</div>
+                    </div>
+                </div>
+                
+                <div class="db-content">
+                    <div class="db-sidebar">
+                        <div class="db-nav">
+                            <div class="nav-icon active" title="Navigator">
+                                <div class="icon navigator-icon"></div>
+                            </div>
+                            <div class="nav-icon" title="Query">
+                                <div class="icon query-icon"></div>
+                            </div>
+                            <div class="nav-icon" title="Administration">
+                                <div class="icon admin-icon"></div>
+                            </div>
+                            <div class="nav-icon" title="Performance">
+                                <div class="icon performance-icon"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="db-content-area">
+                            <div class="db-header">
+                                <div class="db-title">SCHEMAS</div>
+                                <div class="db-actions">
+                                    <div class="action-icon">➕</div>
+                                    <div class="action-icon">🔄</div>
+                                </div>
+                            </div>
+                            
+                            <div class="schema-tree">
+                                <div class="schema-item">
+                                    <div class="schema-icon database-icon"></div>
+                                    <div class="schema-name">portfolio_db</div>
+                                    <div class="schema-toggle">▼</div>
+                                </div>
+                                <div class="table-item">
+                                    <div class="table-icon table-icon"></div>
+                                    <div class="table-name">users</div>
+                                </div>
+                                <div class="table-item">
+                                    <div class="table-icon table-icon"></div>
+                                    <div class="table-name">projects</div>
+                                </div>
+                                <div class="table-item">
+                                    <div class="table-icon table-icon"></div>
+                                    <div class="table-name">skills</div>
+                                </div>
+                                <div class="table-item">
+                                    <div class="table-icon table-icon"></div>
+                                    <div class="table-name">experiences</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="db-main">
+                        <div class="db-tabs">
+                            <div class="db-tab active">
+                                <div class="tab-icon table-icon"></div>
+                                <div class="tab-name">users</div>
+                                <div class="tab-close">×</div>
+                            </div>
+                            <div class="db-tab">
+                                <div class="tab-icon table-icon"></div>
+                                <div class="tab-name">projects</div>
+                                <div class="tab-close">×</div>
+                            </div>
+                        </div>
+                        
+                        <div class="db-editor">
+                            <div class="query-editor">
+                                <div class="query-header">
+                                    <div class="query-title">SQL Query</div>
+                                    <div class="query-actions">
+                                        <div class="action-btn">▶️ Execute</div>
+                                        <div class="action-btn">💾 Save</div>
+                                    </div>
+                                </div>
+                                <div class="query-content">
+                                    <div class="query-line"><span class="sql-keyword">SELECT</span> <span class="sql-identifier">*</span></div>
+                                    <div class="query-line"><span class="sql-keyword">FROM</span> <span class="sql-identifier">users</span></div>
+                                    <div class="query-line"><span class="sql-keyword">WHERE</span> <span class="sql-identifier">status</span> = <span class="sql-string">'active'</span></div>
+                                    <div class="query-line"><span class="sql-keyword">ORDER BY</span> <span class="sql-identifier">created_at</span> <span class="sql-keyword">DESC</span>;</div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-table">
+                                <div class="table-header">
+                                    <div class="table-title">Result Set</div>
+                                    <div class="table-info">4 rows returned</div>
+                                </div>
+                                <div class="table-content">
+                                    <div class="table-row header">
+                                        <div class="table-cell">id</div>
+                                        <div class="table-cell">name</div>
+                                        <div class="table-cell">email</div>
+                                        <div class="table-cell">status</div>
+                                        <div class="table-cell">created_at</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">1</div>
+                                        <div class="table-cell">John Doe</div>
+                                        <div class="table-cell">john@example.com</div>
+                                        <div class="table-cell">active</div>
+                                        <div class="table-cell">2024-01-15</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">2</div>
+                                        <div class="table-cell">Jane Smith</div>
+                                        <div class="table-cell">jane@example.com</div>
+                                        <div class="table-cell">active</div>
+                                        <div class="table-cell">2024-01-14</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">3</div>
+                                        <div class="table-cell">Bob Johnson</div>
+                                        <div class="table-cell">bob@example.com</div>
+                                        <div class="table-cell">active</div>
+                                        <div class="table-cell">2024-01-13</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NoSQL Database Interface -->
+        <div class="database-container">
+            <h3 class="database-title">MongoDB Compass - NoSQL Database</h3>
+            <div class="mongodb-window">
+                <div class="db-titlebar">
+                    <div class="db-controls">
+                        <div class="db-btn close"></div>
+                        <div class="db-btn minimize"></div>
+                        <div class="db-btn maximize"></div>
+                    </div>
+                    <div class="db-title">MongoDB Compass</div>
+                    <div class="db-menu">
+                        <div class="menu-item">File</div>
+                        <div class="menu-item">Edit</div>
+                        <div class="menu-item">View</div>
+                        <div class="menu-item">Tools</div>
+                        <div class="menu-item">Help</div>
+                    </div>
+                </div>
+                
+                <div class="db-content">
+                    <div class="db-sidebar">
+                        <div class="db-nav">
+                            <div class="nav-icon active" title="Databases">
+                                <div class="icon database-icon"></div>
+                            </div>
+                            <div class="nav-icon" title="Collections">
+                                <div class="icon collection-icon"></div>
+                            </div>
+                            <div class="nav-icon" title="Aggregations">
+                                <div class="icon aggregation-icon"></div>
+                            </div>
+                            <div class="nav-icon" title="Indexes">
+                                <div class="icon index-icon"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="db-content-area">
+                            <div class="db-header">
+                                <div class="db-title">DATABASES</div>
+                                <div class="db-actions">
+                                    <div class="action-icon">➕</div>
+                                    <div class="action-icon">🔄</div>
+                                </div>
+                            </div>
+                            
+                            <div class="database-tree">
+                                <div class="database-item">
+                                    <div class="database-icon database-icon"></div>
+                                    <div class="database-name">portfolio</div>
+                                    <div class="database-toggle">▼</div>
+                                </div>
+                                <div class="collection-item">
+                                    <div class="collection-icon collection-icon"></div>
+                                    <div class="collection-name">users</div>
+                                    <div class="collection-count">(1,234)</div>
+                                </div>
+                                <div class="collection-item">
+                                    <div class="collection-icon collection-icon"></div>
+                                    <div class="collection-name">projects</div>
+                                    <div class="collection-count">(567)</div>
+                                </div>
+                                <div class="collection-item">
+                                    <div class="collection-icon collection-icon"></div>
+                                    <div class="collection-name">skills</div>
+                                    <div class="collection-count">(89)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="db-main">
+                        <div class="db-tabs">
+                            <div class="db-tab active">
+                                <div class="tab-icon collection-icon"></div>
+                                <div class="tab-name">users</div>
+                                <div class="tab-close">×</div>
+                            </div>
+                            <div class="db-tab">
+                                <div class="tab-icon collection-icon"></div>
+                                <div class="tab-name">projects</div>
+                                <div class="tab-close">×</div>
+                            </div>
+                        </div>
+                        
+                        <div class="db-editor">
+                            <div class="query-editor">
+                                <div class="query-header">
+                                    <div class="query-title">MongoDB Query</div>
+                                    <div class="query-actions">
+                                        <div class="action-btn">▶️ Execute</div>
+                                        <div class="action-btn">💾 Save</div>
+                                    </div>
+                                </div>
+                                <div class="query-content">
+                                    <div class="query-line"><span class="json-keyword">db</span>.<span class="json-identifier">users</span>.<span class="json-function">find</span>({</div>
+                                    <div class="query-line">  <span class="json-property">"status"</span>: <span class="json-string">"active"</span>,</div>
+                                    <div class="query-line">  <span class="json-property">"role"</span>: <span class="json-string">"developer"</span></div>
+                                    <div class="query-line">}).<span class="json-function">sort</span>({</div>
+                                    <div class="query-line">  <span class="json-property">"createdAt"</span>: <span class="json-number">-1</span></div>
+                                    <div class="query-line">}).<span class="json-function">limit</span>(<span class="json-number">10</span>);</div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-documents">
+                                <div class="documents-header">
+                                    <div class="documents-title">Documents</div>
+                                    <div class="documents-info">1,234 documents</div>
+                                </div>
+                                <div class="documents-content">
+                                    <div class="document-item">
+                                        <div class="document-header">
+                                            <div class="document-id">_id: ObjectId("...")</div>
+                                            <div class="document-actions">
+                                                <div class="action-icon">✏️</div>
+                                                <div class="action-icon">🗑️</div>
+                                            </div>
+                                        </div>
+                                        <div class="document-content">
+                                            <div class="json-line">{</div>
+                                            <div class="json-line">  <span class="json-property">"name"</span>: <span class="json-string">"John Doe"</span>,</div>
+                                            <div class="json-line">  <span class="json-property">"email"</span>: <span class="json-string">"john@example.com"</span>,</div>
+                                            <div class="json-line">  <span class="json-property">"status"</span>: <span class="json-string">"active"</span>,</div>
+                                            <div class="json-line">  <span class="json-property">"skills"</span>: [<span class="json-string">"JavaScript"</span>, <span class="json-string">"React"</span>],</div>
+                                            <div class="json-line">  <span class="json-property">"createdAt"</span>: <span class="json-string">"2024-01-15T10:30:00Z"</span></div>
+                                            <div class="json-line">}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
