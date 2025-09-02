@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VS Code Wireframe - Pre-AI Era</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .wireframe-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* VS Code Wireframe Styles */
+        .vscode-window {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .vscode-titlebar {
+            background: #323233;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        
+        .vscode-controls {
+            display: flex;
+            gap: 8px;
+            margin-right: 16px;
+        }
+        
+        .vscode-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .vscode-btn.close {
+            background: #ff5f57;
+        }
+        
+        .vscode-btn.minimize {
+            background: #ffbd2e;
+        }
+        
+        .vscode-btn.maximize {
+            background: #28ca42;
+        }
+        
+        .vscode-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .vscode-title {
+            color: #cccccc;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: auto;
+        }
+        
+        .vscode-menu {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .menu-item {
+            color: #cccccc;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+        
+        .menu-item:hover {
+            background: #2a2d2e;
+            color: #ffffff;
+        }
+        
+        .vscode-content {
+            display: flex;
+            height: 600px;
+        }
+        
+        .vscode-sidebar {
+            width: 280px;
+            background: #252526;
+            border-right: 1px solid #3c3c3c;
+            display: flex;
+        }
+        
+        .sidebar-nav {
+            width: 48px;
+            background: #333333;
+            border-right: 1px solid #3c3c3c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .nav-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-icon:hover {
+            background: #2a2d2e;
+        }
+        
+        .nav-icon.active {
+            background: #094771;
+        }
+        
+        .nav-icon .icon {
+            width: 16px;
+            height: 16px;
+            color: #cccccc;
+        }
+        
+        /* Professional VS Code Icons */
+        .explorer-icon {
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3h12v10H2V3zm1 1v8h10V4H3zm1 1h8v1H4V5zm0 2h8v1H4V7zm0 2h6v1H4V9z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .search-icon {
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .git-icon {
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM7 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-2 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm4 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-2 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .debug-icon {
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16zM6.271 5.055a.5.5 0 0 1 .52.038L11 7.055a.5.5 0 0 1 0 .89L6.791 9.907a.5.5 0 0 1-.791-.39V5.5a.5.5 0 0 1 .271-.445z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .extensions-icon {
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .profile-icon {
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #007acc;
+            color: white;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 8px;
+            min-width: 12px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .sidebar-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        
+        .sidebar-title {
+            color: #cccccc;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .sidebar-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-icon {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+            font-size: 12px;
+        }
+        
+        .action-icon:hover {
+            background: #2a2d2e;
+        }
+        
+        .file-tree {
+            flex: 1;
+            padding: 8px 0;
+        }
+        
+        .folder-item, .file-item {
+            display: flex;
+            align-items: center;
+            padding: 4px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #cccccc;
+            font-size: 13px;
+        }
+        
+        .folder-item:hover, .file-item:hover {
+            background: #2a2d2e;
+        }
+        
+        .folder-item.open {
+            background: #094771;
+        }
+        
+        .folder-icon, .file-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Professional File and Folder Icons */
+        .folder-open-icon {
+            background: #ffa500;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H7.414a1 1 0 0 1-.707-.293L5.293 1.293A1 1 0 0 0 4.586 1H1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .folder-closed-icon {
+            background: #ffa500;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H7.414a1 1 0 0 1-.707-.293L5.293 1.293A1 1 0 0 0 4.586 1H1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .html-icon {
+            background: #e34c26;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H7.414a1 1 0 0 1-.707-.293L5.293 1.293A1 1 0 0 0 4.586 1H1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .css-icon {
+            background: #1572b6;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H7.414a1 1 0 0 1-.707-.293L5.293 1.293A1 1 0 0 0 4.586 1H1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .js-icon {
+            background: #f7df1e;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H7.414a1 1 0 0 1-.707-.293L5.293 1.293A1 1 0 0 0 4.586 1H1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .folder-name, .file-name {
+            flex: 1;
+        }
+        
+        .folder-toggle {
+            font-size: 10px;
+            color: #cccccc;
+        }
+        
+        .vscode-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1e1e1e;
+        }
+        
+        .vscode-tabs {
+            display: flex;
+            background: #2d2d30;
+            border-bottom: 1px solid #3c3c3c;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .vscode-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .vscode-tabs::-webkit-scrollbar-track {
+            background: #2d2d30;
+        }
+        
+        .vscode-tabs::-webkit-scrollbar-thumb {
+            background: #3c3c3c;
+            border-radius: 2px;
+        }
+        
+        .vscode-tab {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: #2d2d30;
+            border-right: 1px solid #3c3c3c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+        
+        .vscode-tab.active {
+            background: #1e1e1e;
+            border-bottom: 2px solid #007acc;
+        }
+        
+        .vscode-tab:hover {
+            background: #3c3c3c;
+        }
+        
+        .tab-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+        
+        .tab-name {
+            color: #cccccc;
+            font-size: 13px;
+            flex: 1;
+        }
+        
+        .tab-close {
+            margin-left: 8px;
+            color: #6a6a6a;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 2px;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-close:hover {
+            background: #3c3c3c;
+            color: #cccccc;
+        }
+        
+        .vscode-editor {
+            flex: 1;
+            display: flex;
+            background: #1e1e1e;
+        }
+        
+        .editor-line-numbers {
+            width: 50px;
+            background: #1e1e1e;
+            border-right: 1px solid #3c3c3c;
+            padding: 8px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .line-number {
+            color: #6a6a6a;
+            font-size: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            line-height: 1.5;
+            padding: 0 8px;
+            width: 100%;
+            text-align: right;
+        }
+        
+        .editor-content {
+            flex: 1;
+            padding: 8px 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .code-line {
+            color: #d4d4d4;
+            margin-bottom: 2px;
+        }
+        
+        .code-tag {
+            color: #569cd6;
+        }
+        
+        .code-attr {
+            color: #92c5f8;
+        }
+        
+        .code-string {
+            color: #ce9178;
+        }
+        
+        .vscode-terminal {
+            height: 200px;
+            background: #1e1e1e;
+            border-top: 1px solid #3c3c3c;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        
+        .terminal-title {
+            color: #cccccc;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .terminal-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .terminal-content {
+            flex: 1;
+            padding: 12px 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            overflow-y: auto;
+        }
+        
+        .terminal-line {
+            margin-bottom: 4px;
+        }
+        
+        .terminal-prompt {
+            color: #4ec9b0;
+        }
+        
+        .terminal-output {
+            color: #d4d4d4;
+        }
+        
+        .terminal-cursor {
+            color: #ffffff;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .wireframe-container {
+                padding: 20px;
+            }
+            
+            .wireframe-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .vscode-window {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .vscode-titlebar {
+                height: 28px;
+                padding: 0 8px;
+            }
+            
+            .vscode-btn {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .vscode-title {
+                font-size: 12px;
+            }
+            
+            .vscode-menu {
+                display: none;
+            }
+            
+            .vscode-content {
+                height: 500px;
+                flex-direction: column;
+            }
+            
+            .vscode-sidebar {
+                width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 1px solid #3c3c3c;
+                flex-direction: column;
+            }
+            
+            .sidebar-nav {
+                width: 100%;
+                height: 40px;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 6px 0;
+                border-right: none;
+                border-bottom: 1px solid #3c3c3c;
+            }
+            
+            .nav-icon {
+                width: 24px;
+                height: 24px;
+                margin-bottom: 0;
+            }
+            
+            .nav-icon .icon {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .sidebar-content {
+                flex: 1;
+            }
+            
+            .sidebar-header {
+                padding: 6px 8px;
+            }
+            
+            .sidebar-title {
+                font-size: 10px;
+            }
+            
+            .file-tree {
+                padding: 2px 0;
+            }
+            
+            .folder-item, .file-item {
+                padding: 1px 6px 1px 16px;
+                font-size: 12px;
+            }
+            
+            .folder-icon, .file-icon {
+                width: 14px;
+                height: 14px;
+                margin-right: 4px;
+            }
+            
+            .vscode-main {
+                height: 300px;
+            }
+            
+            .vscode-tabs {
+                height: 32px;
+                padding: 0 8px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .vscode-tab {
+                padding: 6px 12px;
+                height: 28px;
+                font-size: 12px;
+                flex-shrink: 0;
+                min-width: 100px;
+            }
+            
+            .tab-icon {
+                width: 14px;
+                height: 14px;
+                margin-right: 6px;
+            }
+            
+            .tab-name {
+                font-size: 12px;
+            }
+            
+            .tab-close {
+                width: 14px;
+                height: 14px;
+                margin-left: 6px;
+            }
+            
+            .vscode-editor {
+                flex-direction: column;
+            }
+            
+            .editor-line-numbers {
+                width: 100%;
+                height: 30px;
+                border-right: none;
+                border-bottom: 1px solid #3c3c3c;
+                display: flex;
+                align-items: center;
+                padding: 0 8px;
+            }
+            
+            .line-number {
+                margin-right: 8px;
+            }
+            
+            .editor-content {
+                flex: 1;
+                padding: 4px 8px;
+                font-size: 12px;
+            }
+            
+            .code-line {
+                height: 18px;
+                line-height: 18px;
+            }
+            
+            .vscode-terminal {
+                height: 120px;
+            }
+            
+            .terminal-header {
+                padding: 6px 8px;
+            }
+            
+            .terminal-title {
+                font-size: 10px;
+            }
+            
+            .terminal-actions {
+                gap: 6px;
+            }
+            
+            .terminal-content {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .wireframe-container {
+                padding: 10px;
+            }
+            
+            .wireframe-title {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .vscode-titlebar {
+                height: 24px;
+                padding: 0 6px;
+            }
+            
+            .vscode-btn {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .vscode-title {
+                font-size: 11px;
+            }
+            
+            .vscode-content {
+                height: 450px;
+            }
+            
+            .vscode-sidebar {
+                height: 150px;
+            }
+            
+            .sidebar-nav {
+                height: 36px;
+                padding: 4px 0;
+            }
+            
+            .nav-icon {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .nav-icon .icon {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .sidebar-header {
+                padding: 4px 6px;
+            }
+            
+            .sidebar-title {
+                font-size: 9px;
+            }
+            
+            .folder-item, .file-item {
+                padding: 1px 4px 1px 12px;
+                font-size: 11px;
+            }
+            
+            .folder-icon, .file-icon {
+                width: 12px;
+                height: 12px;
+                margin-right: 3px;
+            }
+            
+            .vscode-main {
+                height: 300px;
+            }
+            
+            .vscode-tabs {
+                height: 28px;
+                padding: 0 6px;
+            }
+            
+            .vscode-tab {
+                padding: 4px 8px;
+                height: 24px;
+                font-size: 11px;
+                min-width: 80px;
+            }
+            
+            .tab-icon {
+                width: 12px;
+                height: 12px;
+                margin-right: 4px;
+            }
+            
+            .tab-name {
+                font-size: 11px;
+            }
+            
+            .tab-close {
+                width: 12px;
+                height: 12px;
+                margin-left: 4px;
+            }
+            
+            .editor-line-numbers {
+                height: 24px;
+                padding: 0 6px;
+                font-size: 12px;
+            }
+            
+            .line-number {
+                margin-right: 6px;
+            }
+            
+            .editor-content {
+                padding: 2px 6px;
+                font-size: 11px;
+            }
+            
+            .code-line {
+                height: 16px;
+                line-height: 16px;
+            }
+            
+            .vscode-terminal {
+                height: 100px;
+            }
+            
+            .terminal-header {
+                padding: 4px 6px;
+            }
+            
+            .terminal-title {
+                font-size: 9px;
+            }
+            
+            .terminal-actions {
+                gap: 4px;
+            }
+            
+            .terminal-content {
+                padding: 4px 6px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="wireframe-title">VS Code Wireframe - Pre-AI Era</h1>
+        
+        <div class="vscode-window">
+            <div class="vscode-titlebar">
+                <div class="vscode-controls">
+                    <div class="vscode-btn close"></div>
+                    <div class="vscode-btn minimize"></div>
+                    <div class="vscode-btn maximize"></div>
+                </div>
+                <div class="vscode-title">Visual Studio Code</div>
+                <div class="vscode-menu">
+                    <div class="menu-item">File</div>
+                    <div class="menu-item">Edit</div>
+                    <div class="menu-item">View</div>
+                    <div class="menu-item">Go</div>
+                    <div class="menu-item">Run</div>
+                    <div class="menu-item">Terminal</div>
+                    <div class="menu-item">Help</div>
+                </div>
+            </div>
+            
+            <div class="vscode-content">
+                <div class="vscode-sidebar">
+                    <div class="sidebar-nav">
+                        <div class="nav-icon active" title="Explorer">
+                            <div class="icon explorer-icon"></div>
+                        </div>
+                        <div class="nav-icon" title="Search">
+                            <div class="icon search-icon"></div>
+                        </div>
+                        <div class="nav-icon" title="Source Control">
+                            <div class="icon git-icon"></div>
+                            <div class="nav-badge">3</div>
+                        </div>
+                        <div class="nav-icon" title="Run and Debug">
+                            <div class="icon debug-icon"></div>
+                        </div>
+                        <div class="nav-icon" title="Extensions">
+                            <div class="icon extensions-icon"></div>
+                        </div>
+                        <div class="nav-icon" title="Profile">
+                            <div class="icon profile-icon"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-content">
+                        <div class="sidebar-header">
+                            <div class="sidebar-title">EXPLORER</div>
+                            <div class="sidebar-actions">
+                                <div class="action-icon">📁</div>
+                                <div class="action-icon">🔄</div>
+                                <div class="action-icon">⋯</div>
+                            </div>
+                        </div>
+                        
+                        <div class="file-tree">
+                            <div class="folder-item open">
+                                <div class="folder-icon folder-open-icon"></div>
+                                <div class="folder-name">dreamPortfolio</div>
+                                <div class="folder-toggle">▼</div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon html-icon"></div>
+                                <div class="file-name">index.html</div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon css-icon"></div>
+                                <div class="file-name">styles.css</div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon js-icon"></div>
+                                <div class="file-name">script.js</div>
+                            </div>
+                            <div class="folder-item">
+                                <div class="folder-icon folder-closed-icon"></div>
+                                <div class="folder-name">assets</div>
+                                <div class="folder-toggle">▶</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vscode-main">
+                    <div class="vscode-tabs">
+                        <div class="vscode-tab active">
+                            <div class="tab-icon html-icon"></div>
+                            <div class="tab-name">index.html</div>
+                            <div class="tab-close">×</div>
+                        </div>
+                        <div class="vscode-tab">
+                            <div class="tab-icon css-icon"></div>
+                            <div class="tab-name">styles.css</div>
+                            <div class="tab-close">×</div>
+                        </div>
+                        <div class="vscode-tab">
+                            <div class="tab-icon js-icon"></div>
+                            <div class="tab-name">script.js</div>
+                            <div class="tab-close">×</div>
+                        </div>
+                    </div>
+                    
+                    <div class="vscode-editor">
+                        <div class="editor-line-numbers">
+                            <div class="line-number">1</div>
+                            <div class="line-number">2</div>
+                            <div class="line-number">3</div>
+                            <div class="line-number">4</div>
+                            <div class="line-number">5</div>
+                            <div class="line-number">6</div>
+                            <div class="line-number">7</div>
+                            <div class="line-number">8</div>
+                            <div class="line-number">9</div>
+                            <div class="line-number">10</div>
+                            <div class="line-number">11</div>
+                            <div class="line-number">12</div>
+                            <div class="line-number">13</div>
+                            <div class="line-number">14</div>
+                            <div class="line-number">15</div>
+                        </div>
+                        
+                        <div class="editor-content">
+                            <div class="code-line"><span class="code-tag">&lt;!DOCTYPE html&gt;</span></div>
+                            <div class="code-line"><span class="code-tag">&lt;html</span> <span class="code-attr">lang</span>=<span class="code-string">"en"</span><span class="code-tag">&gt;</span></div>
+                            <div class="code-line"><span class="code-tag">&lt;head&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;meta</span> <span class="code-attr">charset</span>=<span class="code-string">"UTF-8"</span><span class="code-tag">&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;meta</span> <span class="code-attr">name</span>=<span class="code-string">"viewport"</span> <span class="code-attr">content</span>=<span class="code-string">"width=device-width, initial-scale=1.0"</span><span class="code-tag">&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;title&gt;</span>Portfolio<span class="code-tag">&lt;/title&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;link</span> <span class="code-attr">rel</span>=<span class="code-string">"stylesheet"</span> <span class="code-attr">href</span>=<span class="code-string">"styles.css"</span><span class="code-tag">&gt;</span></div>
+                            <div class="code-line"><span class="code-tag">&lt;/head&gt;</span></div>
+                            <div class="code-line"><span class="code-tag">&lt;body&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"container"</span><span class="code-tag">&gt;</span></div>
+                            <div class="code-line">        <span class="code-tag">&lt;h1&gt;</span>Welcome to My Portfolio<span class="code-tag">&lt;/h1&gt;</span></div>
+                            <div class="code-line">        <span class="code-tag">&lt;p&gt;</span>Building amazing web experiences<span class="code-tag">&lt;/p&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;/div&gt;</span></div>
+                            <div class="code-line">    <span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"script.js"</span><span class="code-tag">&gt;&lt;/script&gt;</span></div>
+                            <div class="code-line"><span class="code-tag">&lt;/body&gt;</span></div>
+                            <div class="code-line"><span class="code-tag">&lt;/html&gt;</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vscode-terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-title">TERMINAL</div>
+                            <div class="terminal-actions">
+                                <div class="action-icon">➕</div>
+                                <div class="action-icon">🗑️</div>
+                            </div>
+                        </div>
+                        <div class="terminal-content">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span> npm start
+                            </div>
+                            <div class="terminal-line">
+                                <span class="terminal-output">> portfolio@1.0.0 start</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="terminal-output">> live-server</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="terminal-output">Serving at http://localhost:8080</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span> <span class="terminal-cursor">_</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chrome Browser Wireframe - Pre-AI Era</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .wireframe-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* Chrome Browser Wireframe */
+        .chrome-window {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .chrome-titlebar {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #f1f3f4 100%);
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            border-bottom: 1px solid #dadce0;
+            position: relative;
+        }
+        
+        .chrome-titlebar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent 0%, #dadce0 20%, #dadce0 80%, transparent 100%);
+        }
+        
+        .chrome-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .chrome-btn {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .chrome-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .chrome-btn.close { 
+            background: #ff5f57; 
+        }
+        
+        .chrome-btn.minimize { 
+            background: #ffbd2e; 
+        }
+        
+        .chrome-btn.maximize { 
+            background: #28ca42; 
+        }
+        
+        .chrome-toolbar {
+            background: #ffffff;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 12px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .chrome-nav-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .nav-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .nav-btn:hover {
+            background: #e8eaed;
+        }
+        
+        .nav-btn::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+        }
+        
+        .nav-btn:first-child::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-btn:nth-child(2)::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-btn:last-child::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        /* Enhanced Navigation Icons */
+        .nav-btn.back::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-btn.forward::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .nav-btn.reload::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .chrome-address-bar {
+            flex: 1;
+            height: 32px;
+            background: #f1f3f4;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .chrome-address-bar:hover {
+            background: #e8eaed;
+        }
+        
+        .chrome-address-bar:focus-within {
+            background: #ffffff;
+            border-color: #1a73e8;
+            box-shadow: 0 2px 8px rgba(26, 115, 232, 0.2);
+        }
+        
+        .address-icon {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 2px;
+            position: relative;
+        }
+        
+        .address-icon::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: #ffffff;
+            border-radius: 1px;
+        }
+        
+        /* Enhanced Address Bar Icons */
+        .address-icon.secure::after {
+            background: #34a853;
+        }
+        
+        .address-icon.secure::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #34a853;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .address-icon.insecure::after {
+            background: #ea4335;
+        }
+        
+        .address-icon.insecure::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #ea4335;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .address-text {
+            flex: 1;
+            color: #5f6368;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .chrome-extensions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .extension-icon {
+            width: 20px;
+            height: 20px;
+            background: #f1f3f4;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .extension-icon:hover {
+            background: #e8eaed;
+        }
+        
+        /* Enhanced Extension Icons */
+        .extension-icon.adblock::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .extension-icon.password-manager::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .extension-icon.translate::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.01-4.65.77-6.99l2.16 2.16c.56.56.14 1.52-.42 1.52H17V6.5c0-.28-.22-.5-.5-.5s-.5.22-.5.5V9h-1.54c-.58 0-.98.96-.42 1.52l2.16 2.16c-2.34-1.24-5.05-.97-6.99.77l-.03-.03-2.51-2.54c-.39-.39-1.02-.39-1.41 0l-2.51 2.54-.03.03c-1.74 1.94-2.01 4.65-.77 6.99l2.16-2.16c.56-.56.14-1.52-.42-1.52H3V17.5c0 .28.22.5.5.5s.5-.22.5-.5V15h1.54c.58 0 .98-.96.42-1.52l-2.16-2.16c2.34 1.24 5.05.97 6.99-.77l.03.03 2.51 2.54c.39.39 1.02.39 1.41 0z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .extension-icon.dark-mode::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .profile-icon {
+            width: 24px;
+            height: 24px;
+            background: #1a73e8;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .profile-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .profile-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background: #ffffff;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .chrome-tabs {
+            background: #ffffff;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 2px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .bookmark-bar {
+            background: #f8f9fa;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .bookmark-item {
+            display: flex;
+            align-items: center;
+            padding: 4px 8px;
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            gap: 6px;
+            color: #5f6368;
+            font-size: 12px;
+        }
+        
+        .bookmark-item:hover {
+            background: #e8eaed;
+        }
+        
+        .bookmark-icon {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 2px;
+            position: relative;
+        }
+        
+        .bookmark-icon.gmail::after {
+            content: 'G';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            background: #ea4335;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+        
+        .bookmark-icon.youtube::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .bookmark-icon.github::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #5f6368;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.58.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .tab {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 120px;
+            max-width: 200px;
+            gap: 8px;
+            border: 1px solid transparent;
+            border-bottom: none;
+        }
+        
+        .tab.active {
+            background: #ffffff;
+            border-color: #e8eaed;
+        }
+        
+        .tab:hover {
+            background: #f1f3f4;
+        }
+        
+        .tab-icon {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 2px;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        /* Enhanced Tab Icons */
+        .tab-icon.stackoverflow::after {
+            content: 'S';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            background: #f48024;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+        
+        .tab-icon.github::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.58.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .tab-icon.google::after {
+            content: 'G';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            background: #4285f4;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+        
+        .tab-icon.youtube::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .tab-title {
+            flex: 1;
+            color: #5f6368;
+            font-size: 13px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            background: #5f6368;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .tab-close:hover {
+            background: #202124;
+        }
+        
+        .tab-close::after {
+            content: '×';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .new-tab {
+            width: 24px;
+            height: 24px;
+            background: #f1f3f4;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: #5f6368;
+            font-size: 16px;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .new-tab:hover {
+            background: #e8eaed;
+        }
+        
+        .new-tab::after {
+            content: '+';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .chrome-content {
+            background: #ffffff;
+            min-height: 400px;
+        }
+        
+        /* Stack Overflow Content */
+        .so-header {
+            background: #f8f9fa;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .so-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #f48024;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .logo-text {
+            color: #0c0d0e;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .so-search {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 24px;
+            height: 36px;
+            background: #ffffff;
+            border: 1px solid #e8eaed;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+        
+        .search-icon {
+            color: #6a737c;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        .search-icon::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: #6a737c;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .search-placeholder {
+            flex: 1;
+            color: #6a737c;
+            font-size: 14px;
+        }
+        
+        .so-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 24px;
+            height: 24px;
+            background: #1a73e8;
+            border-radius: 50%;
+        }
+        
+        .user-name {
+            color: #0c0d0e;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .so-nav {
+            background: #ffffff;
+            padding: 0 24px;
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .nav-item {
+            padding: 12px 0;
+            color: #6a737c;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-item:hover {
+            color: #0c0d0e;
+        }
+        
+        .nav-item.active {
+            color: #0c0d0e;
+            border-bottom-color: #f48024;
+        }
+        
+        .so-main {
+            padding: 24px;
+        }
+        
+        .question-section {
+            max-width: 800px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .question-title {
+            color: #0c0d0e;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .action-btn {
+            background: #0a95ff;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            background: #0074cc;
+        }
+        
+        .question-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            color: #6a737c;
+            font-size: 13px;
+        }
+        
+        .meta-item strong {
+            color: #0c0d0e;
+        }
+        
+        .question-content {
+            background: #ffffff;
+            border: 1px solid #e8eaed;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        
+        .question-text {
+            color: #0c0d0e;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .question-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #e1ecf4;
+            color: #39739d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .wireframe-container {
+                padding: 20px;
+            }
+            
+            .wireframe-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .chrome-window {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .chrome-titlebar {
+                height: 28px;
+                padding: 0 8px;
+            }
+            
+            .chrome-btn {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .chrome-toolbar {
+                height: 40px;
+                padding: 0 8px;
+            }
+            
+            .nav-btn {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .chrome-address-bar {
+                height: 32px;
+                font-size: 14px;
+            }
+            
+            .address-icon {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .chrome-tabs {
+                height: 36px;
+                padding: 0 8px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .chrome-tabs::-webkit-scrollbar {
+                height: 4px;
+            }
+            
+            .chrome-tabs::-webkit-scrollbar-track {
+                background: #f1f3f4;
+            }
+            
+            .chrome-tabs::-webkit-scrollbar-thumb {
+                background: #dadce0;
+                border-radius: 2px;
+            }
+            
+            .tab {
+                padding: 8px 12px;
+                height: 32px;
+                font-size: 13px;
+                flex-shrink: 0;
+                min-width: 120px;
+            }
+            
+            .tab-icon {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .tab-close {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .new-tab {
+                width: 24px;
+                height: 24px;
+            }
+            
+            .so-header {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .so-search {
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .so-nav {
+                padding: 0 16px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .nav-item {
+                flex-shrink: 0;
+                padding: 8px 12px;
+            }
+            
+            .so-main {
+                padding: 16px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .question-title {
+                font-size: 18px;
+            }
+            
+            .question-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .wireframe-container {
+                padding: 10px;
+            }
+            
+            .wireframe-title {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .chrome-titlebar {
+                height: 24px;
+                padding: 0 6px;
+            }
+            
+            .chrome-btn {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .chrome-toolbar {
+                height: 36px;
+                padding: 0 6px;
+            }
+            
+            .nav-btn {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .chrome-address-bar {
+                height: 28px;
+                font-size: 13px;
+            }
+            
+            .address-icon {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .chrome-tabs {
+                height: 32px;
+                padding: 0 6px;
+            }
+            
+            .tab {
+                padding: 6px 10px;
+                height: 28px;
+                font-size: 12px;
+                min-width: 100px;
+            }
+            
+            .tab-icon {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .tab-close {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .new-tab {
+                width: 20px;
+                height: 20px;
+                font-size: 14px;
+            }
+            
+            .so-header {
+                padding: 8px 12px;
+            }
+            
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 16px;
+            }
+            
+            .logo-text {
+                font-size: 16px;
+            }
+            
+            .so-search {
+                height: 32px;
+                padding: 0 8px;
+            }
+            
+            .search-icon {
+                font-size: 14px;
+            }
+            
+            .search-placeholder {
+                font-size: 13px;
+            }
+            
+            .user-avatar {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .user-name {
+                font-size: 13px;
+            }
+            
+            .so-nav {
+                padding: 0 12px;
+            }
+            
+            .nav-item {
+                padding: 6px 8px;
+                font-size: 13px;
+            }
+            
+            .so-main {
+                padding: 12px;
+            }
+            
+            .question-title {
+                font-size: 16px;
+            }
+            
+            .action-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .question-meta {
+                font-size: 12px;
+            }
+            
+            .question-content {
+                padding: 16px;
+            }
+            
+            .question-text {
+                font-size: 14px;
+            }
+            
+            .tag {
+                padding: 3px 6px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="wireframe-title">Chrome Browser Wireframe - Pre-AI Era</h1>
+        
+        <div class="chrome-window">
+            <div class="chrome-titlebar">
+                <div class="chrome-controls">
+                    <div class="chrome-btn close"></div>
+                    <div class="chrome-btn minimize"></div>
+                    <div class="chrome-btn maximize"></div>
+                </div>
+            </div>
+            
+            <div class="chrome-toolbar">
+                <div class="chrome-nav-buttons">
+                    <div class="nav-btn back"></div>
+                    <div class="nav-btn forward"></div>
+                    <div class="nav-btn reload"></div>
+                </div>
+                <div class="chrome-address-bar">
+                    <div class="address-icon secure"></div>
+                    <div class="address-text">stackoverflow.com/questions/123456</div>
+                </div>
+                <div class="chrome-extensions">
+                    <div class="extension-icon adblock"></div>
+                    <div class="extension-icon password-manager"></div>
+                    <div class="extension-icon translate"></div>
+                    <div class="profile-icon"></div>
+                </div>
+            </div>
+            
+            <div class="chrome-tabs">
+                <div class="tab active">
+                    <div class="tab-icon stackoverflow"></div>
+                    <div class="tab-title">Stack Overflow - How to optimize...</div>
+                    <div class="tab-close"></div>
+                </div>
+                <div class="tab">
+                    <div class="tab-icon github"></div>
+                    <div class="tab-title">GitHub - karthik/dreamPortfolio</div>
+                    <div class="tab-close"></div>
+                </div>
+                <div class="tab">
+                    <div class="tab-icon google"></div>
+                    <div class="tab-title">Google</div>
+                    <div class="tab-close"></div>
+                </div>
+                <div class="tab new-tab"></div>
+            </div>
+            
+            <div class="bookmark-bar">
+                <div class="bookmark-item">
+                    <div class="bookmark-icon gmail"></div>
+                    <span>Gmail</span>
+                </div>
+                <div class="bookmark-item">
+                    <div class="bookmark-icon youtube"></div>
+                    <span>YouTube</span>
+                </div>
+                <div class="bookmark-item">
+                    <div class="bookmark-icon github"></div>
+                    <span>GitHub</span>
+                </div>
+            </div>
+            
+            <div class="chrome-content">
+                <div class="so-header">
+                    <div class="so-logo">
+                        <div class="logo-icon">S</div>
+                        <div class="logo-text">Stack Overflow</div>
+                    </div>
+                    <div class="so-search">
+                        <div class="search-icon"></div>
+                        <div class="search-placeholder">Search...</div>
+                    </div>
+                    <div class="so-user">
+                        <div class="user-avatar"></div>
+                        <div class="user-name">Developer</div>
+                    </div>
+                </div>
+                
+                <div class="so-nav">
+                    <div class="nav-item active">Questions</div>
+                    <div class="nav-item">Tags</div>
+                    <div class="nav-item">Users</div>
+                    <div class="nav-item">Companies</div>
+                </div>
+                
+                <div class="so-main">
+                    <div class="question-section">
+                        <div class="question-header">
+                            <div class="question-title">How to optimize React app performance?</div>
+                            <div class="question-actions">
+                                <div class="action-btn">Ask Question</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question-meta">
+                            <div class="meta-item">Asked <strong>2 hours ago</strong></div>
+                            <div class="meta-item">Modified <strong>1 hour ago</strong></div>
+                            <div class="meta-item">Viewed <strong>15 times</strong></div>
+                        </div>
+                        
+                        <div class="question-content">
+                            <div class="question-text">
+                                I'm working on a React application and I'm experiencing performance issues. 
+                                The app is getting slower as the data grows. What are the best practices 
+                                for optimizing React performance?
+                            </div>
+                            
+                            <div class="question-tags">
+                                <div class="tag">react</div>
+                                <div class="tag">performance</div>
+                                <div class="tag">optimization</div>
+                                <div class="tag">javascript</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

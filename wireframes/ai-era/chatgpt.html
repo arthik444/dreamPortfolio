@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChatGPT Wireframe - AI Era</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .wireframe-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* ChatGPT Wireframe */
+        .gpt-window {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        
+        .gpt-titlebar {
+            background: #ffffff;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-bottom: 1px solid #e5e5e5;
+            position: relative;
+        }
+        
+        .gpt-titlebar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent 0%, #e5e5e5 20%, #e5e5e5 80%, transparent 100%);
+        }
+        
+        .gpt-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .gpt-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #10a37f 0%, #0d8c6b 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .gpt-logo-text {
+            color: #202123;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .gpt-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .gpt-action-btn {
+            width: 36px;
+            height: 36px;
+            background: #f7f7f8;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .gpt-action-btn:hover {
+            background: #e5e5e5;
+        }
+        
+        .gpt-action-btn::after {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background: #6b7280;
+        }
+        
+        .gpt-action-btn.new-chat::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .gpt-action-btn.settings::after {
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .gpt-content {
+            display: flex;
+            height: 600px;
+        }
+        
+        .gpt-sidebar {
+            width: 260px;
+            background: #f7f7f8;
+            border-right: 1px solid #e5e5e5;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .gpt-sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .gpt-new-chat-btn {
+            width: 100%;
+            height: 44px;
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #202123;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .gpt-new-chat-btn:hover {
+            background: #f9f9f9;
+            border-color: #d1d5db;
+        }
+        
+        .gpt-new-chat-btn::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #6b7280;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .gpt-chat-list {
+            flex: 1;
+            padding: 8px;
+            overflow-y: auto;
+        }
+        
+        .gpt-chat-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .gpt-chat-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .gpt-chat-list::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+        
+        .gpt-chat-item {
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+            position: relative;
+        }
+        
+        .gpt-chat-item:hover {
+            background: #e5e5e5;
+        }
+        
+        .gpt-chat-item.active {
+            background: #e5e5e5;
+        }
+        
+        .gpt-chat-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: #6b7280;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .gpt-chat-name {
+            color: #202123;
+            font-size: 14px;
+            margin-left: 24px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .gpt-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+        
+        .gpt-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .gpt-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .gpt-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .gpt-messages::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        
+        .message {
+            display: flex;
+            gap: 16px;
+            max-width: 800px;
+        }
+        
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .user-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+        }
+        
+        .ai-avatar {
+            background: linear-gradient(135deg, #10a37f 0%, #0d8c6b 100%);
+            color: #ffffff;
+        }
+        
+        .message-content {
+            flex: 1;
+            max-width: 100%;
+        }
+        
+        .message-text {
+            color: #202123;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .message-time {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .message-code {
+            background: #f7f7f8;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        
+        .code-header {
+            background: #f1f1f1;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-title {
+            color: #374151;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .code-copy-btn {
+            width: 24px;
+            height: 24px;
+            background: #6b7280;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .code-copy-btn:hover {
+            background: #4b5563;
+        }
+        
+        .code-copy-btn::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .code-content {
+            padding: 12px;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #202123;
+            background: #f7f7f8;
+        }
+        
+        .gpt-input {
+            padding: 24px;
+            border-top: 1px solid #e5e5e5;
+            background: #ffffff;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 12px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .input-container:focus-within {
+            border-color: #10a37f;
+            box-shadow: 0 2px 12px rgba(16, 163, 127, 0.2);
+        }
+        
+        .input-field {
+            flex: 1;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #202123;
+            background: transparent;
+            min-height: 24px;
+            max-height: 200px;
+        }
+        
+        .input-field::placeholder {
+            color: #6b7280;
+        }
+        
+        .input-actions {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+        
+        .input-attach-btn {
+            width: 32px;
+            height: 32px;
+            background: #f7f7f8;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .input-attach-btn:hover {
+            background: #e5e5e5;
+        }
+        
+        .input-attach-btn::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #6b7280;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        .input-send-btn {
+            width: 32px;
+            height: 32px;
+            background: #10a37f;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .input-send-btn:hover {
+            background: #0d8c6b;
+        }
+        
+        .input-send-btn::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .wireframe-container {
+                padding: 20px;
+            }
+            
+            .wireframe-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .gpt-window {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .gpt-titlebar {
+                height: 48px;
+                padding: 0 16px;
+            }
+            
+            .gpt-logo-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+            
+            .gpt-logo-text {
+                font-size: 16px;
+            }
+            
+            .gpt-action-btn {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .gpt-action-btn::after {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .gpt-content {
+                height: 500px;
+                flex-direction: column;
+            }
+            
+            .gpt-sidebar {
+                width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 1px solid #e5e5e5;
+                flex-direction: column;
+            }
+            
+            .gpt-sidebar-header {
+                padding: 12px;
+            }
+            
+            .gpt-new-chat-btn {
+                height: 40px;
+                font-size: 13px;
+            }
+            
+            .gpt-new-chat-btn::before {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .gpt-chat-list {
+                padding: 6px;
+            }
+            
+            .gpt-chat-item {
+                padding: 6px 8px;
+                margin-bottom: 2px;
+            }
+            
+            .gpt-chat-item::before {
+                left: 8px;
+                width: 14px;
+                height: 14px;
+            }
+            
+            .gpt-chat-name {
+                font-size: 13px;
+                margin-left: 20px;
+            }
+            
+            .gpt-main {
+                height: 300px;
+            }
+            
+            .gpt-messages {
+                padding: 16px;
+                gap: 16px;
+            }
+            
+            .message {
+                gap: 12px;
+            }
+            
+            .message-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+            
+            .message-text {
+                font-size: 15px;
+            }
+            
+            .message-time {
+                font-size: 11px;
+            }
+            
+            .code-header {
+                padding: 6px 8px;
+            }
+            
+            .code-title {
+                font-size: 12px;
+            }
+            
+            .code-copy-btn {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .code-copy-btn::after {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .code-content {
+                padding: 8px;
+                font-size: 13px;
+            }
+            
+            .gpt-input {
+                padding: 16px;
+            }
+            
+            .input-container {
+                gap: 8px;
+                padding: 8px;
+            }
+            
+            .input-field {
+                font-size: 15px;
+            }
+            
+            .input-actions {
+                gap: 6px;
+            }
+            
+            .input-attach-btn, .input-send-btn {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .input-attach-btn::after, .input-send-btn::after {
+                width: 14px;
+                height: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .wireframe-container {
+                padding: 10px;
+            }
+            
+            .wireframe-title {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .gpt-titlebar {
+                height: 40px;
+                padding: 0 12px;
+            }
+            
+            .gpt-logo-icon {
+                width: 24px;
+                height: 24px;
+                font-size: 12px;
+            }
+            
+            .gpt-logo-text {
+                font-size: 14px;
+            }
+            
+            .gpt-action-btn {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .gpt-action-btn::after {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .gpt-content {
+                height: 450px;
+            }
+            
+            .gpt-sidebar {
+                height: 150px;
+            }
+            
+            .gpt-sidebar-header {
+                padding: 8px;
+            }
+            
+            .gpt-new-chat-btn {
+                height: 36px;
+                font-size: 12px;
+            }
+            
+            .gpt-new-chat-btn::before {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .gpt-chat-list {
+                padding: 4px;
+            }
+            
+            .gpt-chat-item {
+                padding: 4px 6px;
+                margin-bottom: 1px;
+            }
+            
+            .gpt-chat-item::before {
+                left: 6px;
+                width: 12px;
+                height: 12px;
+            }
+            
+            .gpt-chat-name {
+                font-size: 12px;
+                margin-left: 16px;
+            }
+            
+            .gpt-main {
+                height: 300px;
+            }
+            
+            .gpt-messages {
+                padding: 12px;
+                gap: 12px;
+            }
+            
+            .message {
+                gap: 8px;
+            }
+            
+            .message-avatar {
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+            }
+            
+            .message-text {
+                font-size: 14px;
+            }
+            
+            .message-time {
+                font-size: 10px;
+            }
+            
+            .code-header {
+                padding: 4px 6px;
+            }
+            
+            .code-title {
+                font-size: 11px;
+            }
+            
+            .code-copy-btn {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .code-copy-btn::after {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .code-content {
+                padding: 6px;
+                font-size: 12px;
+            }
+            
+            .gpt-input {
+                padding: 12px;
+            }
+            
+            .input-container {
+                gap: 6px;
+                padding: 6px;
+            }
+            
+            .input-field {
+                font-size: 14px;
+            }
+            
+            .input-actions {
+                gap: 4px;
+            }
+            
+            .input-attach-btn, .input-send-btn {
+                width: 24px;
+                height: 24px;
+            }
+            
+            .input-attach-btn::after, .input-send-btn::after {
+                width: 12px;
+                height: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="wireframe-title">ChatGPT Wireframe - AI Era</h1>
+        
+        <div class="gpt-window">
+            <div class="gpt-titlebar">
+                <div class="gpt-logo">
+                    <div class="gpt-logo-icon">GPT</div>
+                    <div class="gpt-logo-text">ChatGPT</div>
+                </div>
+                <div class="gpt-actions">
+                    <div class="gpt-action-btn new-chat"></div>
+                    <div class="gpt-action-btn settings"></div>
+                </div>
+            </div>
+            
+            <div class="gpt-content">
+                <div class="gpt-sidebar">
+                    <div class="gpt-sidebar-header">
+                        <div class="gpt-new-chat-btn">New chat</div>
+                    </div>
+                    
+                    <div class="gpt-chat-list">
+                        <div class="gpt-chat-item active">
+                            <div class="gpt-chat-name">Portfolio optimization ideas</div>
+                        </div>
+                        <div class="gpt-chat-item">
+                            <div class="gpt-chat-name">React performance tips</div>
+                        </div>
+                        <div class="gpt-chat-item">
+                            <div class="gpt-chat-name">Database design patterns</div>
+                        </div>
+                        <div class="gpt-chat-item">
+                            <div class="gpt-chat-name">AI integration strategies</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gpt-main">
+                    <div class="gpt-messages">
+                        <div class="message">
+                            <div class="message-avatar user-avatar">U</div>
+                            <div class="message-content">
+                                <div class="message-text">I'm working on a portfolio website and want to make it stand out. Can you suggest some modern design patterns and optimization techniques?</div>
+                                <div class="message-time">2:30 PM</div>
+                            </div>
+                        </div>
+                        
+                        <div class="message">
+                            <div class="message-avatar ai-avatar">GPT</div>
+                            <div class="message-content">
+                                <div class="message-text">Great question! Here are some modern design patterns and optimization techniques for your portfolio:</div>
+                                <div class="message-code">
+                                    <div class="code-header">
+                                        <div class="code-title">Portfolio Optimization Example</div>
+                                        <div class="code-copy-btn"></div>
+                                    </div>
+                                    <div class="code-content">
+// Modern React patterns for portfolio
+const PortfolioComponent = React.memo(({ projects }) => {
+  const memoizedProjects = useMemo(() => {
+    return projects.filter(project => project.featured);
+  }, [projects]);
+
+  return (
+    <div className="portfolio">
+      {memoizedProjects.map(project => (
+        <ProjectCard key={project.id} project={project} />
+      ))}
+    </div>
+  );
+});
+                                    </div>
+                                </div>
+                                <div class="message-text">This example shows React.memo for performance optimization and useMemo for expensive calculations. Would you like me to explain more about these patterns?</div>
+                                <div class="message-time">2:32 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gpt-input">
+                        <div class="input-container">
+                            <textarea class="input-field" placeholder="Message ChatGPT..." rows="1"></textarea>
+                            <div class="input-actions">
+                                <div class="input-attach-btn"></div>
+                                <div class="input-send-btn"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
