@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karthik Reddy Vemireddy - Technology Evolution</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            line-height: 1.6; 
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .nav { 
+            position: fixed; top: 0; width: 100%; 
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(20px);
+            z-index: 1000; padding: 1rem 0;
+            transition: background 0.3s;
+        }
+        .nav-content { 
+            max-width: 1200px; margin: 0 auto; 
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 2rem;
+        }
+        .nav-logo { font-weight: 700; font-size: 1.2rem; color: white; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-link { 
+            text-decoration: none; color: rgba(255,255,255,0.8); 
+            transition: color 0.3s; font-size: 0.9rem;
+        }
+        .nav-link:hover { color: white; }
+        
+        /* Hero Section */
+        .hero { 
+            min-height: 100vh; 
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content { 
+            max-width: 800px; padding: 0 2rem;
+        }
+        .hero-title { 
+            font-size: 4rem; font-weight: 800; margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle { 
+            font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.8;
+        }
+        .hero-description { 
+            font-size: 1.2rem; opacity: 0.7; margin-bottom: 3rem;
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            color: rgba(255,255,255,0.6); font-size: 0.9rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        /* Era Sections */
+        .era-section {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Pre-AI Era */
+        .era-pre-ai {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        .era-pre-ai .era-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .era-pre-ai .era-text {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .era-pre-ai .era-text h2 {
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem;
+        }
+        .era-pre-ai .era-text p {
+            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem;
+            max-width: 600px;
+        }
+        .era-pre-ai .wireframe-container {
+            width: 100%;
+            height: 70vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .era-pre-ai .wireframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* AI Era */
+        .era-ai {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+        .era-ai .era-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .era-ai .era-text {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .era-ai .era-text h2 {
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem;
+        }
+        .era-ai .era-text p {
+            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem;
+            max-width: 600px;
+        }
+        .era-ai .wireframe-container {
+            width: 100%;
+            height: 70vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .era-ai .wireframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Post-AI Era */
+        .era-post-ai {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        .era-post-ai .era-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .era-post-ai .era-text {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .era-post-ai .era-text h2 {
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem;
+        }
+        .era-post-ai .era-text p {
+            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem;
+            max-width: 600px;
+        }
+        .era-post-ai .wireframe-container {
+            width: 100%;
+            height: 70vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .era-post-ai .wireframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: #000; color: white; padding: 5rem 0;
+        }
+        .stats-content {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            text-align: center;
+        }
+        .stats-title {
+            font-size: 2.5rem; font-weight: 700; margin-bottom: 3rem;
+        }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #60a5fa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 1.1rem; opacity: 0.8;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white; padding: 5rem 0;
+        }
+        .contact-content {
+            max-width: 800px; margin: 0 auto; padding: 0 2rem;
+            text-align: center;
+        }
+        .contact-title {
+            font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;
+        }
+        .contact-description {
+            font-size: 1.2rem; opacity: 0.8; margin-bottom: 3rem;
+        }
+        .contact-links {
+            display: flex; justify-content: center; gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .contact-link {
+            color: #60a5fa; text-decoration: none;
+            font-size: 1.1rem; transition: color 0.3s;
+        }
+        .contact-link:hover {
+            color: #93c5fd;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .era-text h2 { font-size: 2.5rem; }
+            .wireframe-container { height: 50vh; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">KRV</div>
+            <div class="nav-links">
+                <a href="#pre-ai" class="nav-link">Pre-AI</a>
+                <a href="#ai" class="nav-link">AI Era</a>
+                <a href="#post-ai" class="nav-link">Post-AI</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Karthik Reddy Vemireddy</h1>
+            <h2 class="hero-subtitle">Technology Evolution Through Eras</h2>
+            <p class="hero-description">
+                From manual systems to autonomous intelligence. 
+                Experience the complete journey through interactive wireframes.
+            </p>
+        </div>
+        <div class="scroll-indicator">Scroll to explore</div>
+    </section>
+
+    <!-- Pre-AI Era Section -->
+    <section class="era-section era-pre-ai" id="pre-ai">
+        <div class="era-content">
+            <div class="era-text">
+                <h2>Pre-AI Era</h2>
+                <p>
+                    Traditional systems built with manual processes, offline-first architecture, 
+                    and real-time optimization. This era represents the foundation of modern computing.
+                </p>
+                <p>
+                    Built offline-first mobile platforms serving 500+ field engineers with 100% task continuity, 
+                    reducing support tickets by 60% and enabling $2M+ in rural contracts.
+                </p>
+            </div>
+            <div class="wireframe-container">
+                <iframe src="wireframes/pre-ai-era/chrome-browser.html"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Era Section -->
+    <section class="era-section era-ai" id="ai">
+        <div class="era-content">
+            <div class="era-text">
+                <h2>AI Era</h2>
+                <p>
+                    AI-powered systems with semantic search, machine learning, and intelligent automation. 
+                    This era brought intelligent assistance to every interaction.
+                </p>
+                <p>
+                    Architected semantic search engine for clinical research using multilingual-e5-large embeddings 
+                    and HNSW indexing, achieving <150ms query latency across 50K+ documents with 90% response time improvement.
+                </p>
+            </div>
+            <div class="wireframe-container">
+                <iframe src="wireframes/ai-era/chatgpt.html"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post-AI Era Section -->
+    <section class="era-section era-post-ai" id="post-ai">
+        <div class="era-content">
+            <div class="era-text">
+                <h2>Post-AI Era</h2>
+                <p>
+                    Autonomous systems with natural language interfaces and universal multimodal capabilities. 
+                    This is the future where systems become truly intelligent.
+                </p>
+                <p>
+                    Designing the next evolution: Agent OS for autonomous computing, VSCode-NoCode for natural language programming, 
+                    and Memory Database for universal multimodal memory.
+                </p>
+            </div>
+            <div class="wireframe-container">
+                <iframe src="wireframes/post-ai-era/agent-os.html"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-content">
+            <h2 class="stats-title">Real-World Impact</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">350+</div>
+                    <div class="stat-label">LeetCode Problems Solved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">Latency Reduction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Active Users Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-content">
+            <h2 class="contact-title">Let's Build the Future Together</h2>
+            <p class="contact-description">
+                I'm passionate about creating systems that evolve with technology. 
+                Whether you're building current solutions or envisioning the future, let's connect.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:karthikgrad444@gmail.com" class="contact-link">karthikgrad444@gmail.com</a>
+                <a href="tel:+19452748248" class="contact-link">+1 (945) 274 8248</a>
+                <a href="https://github.com/yourusername" class="contact-link">GitHub</a>
+                <a href="https://linkedin.com/in/yourusername" class="contact-link">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navigation background change on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(0,0,0,0.95)';
+            } else {
+                nav.style.background = 'rgba(0,0,0,0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
