@@ -75,124 +75,142 @@
             overflow: hidden;
         }
         
+        /* Floating Wireframes Background */
+        .floating-wireframes {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 1;
+        }
+        .wireframe-float {
+            position: absolute;
+            width: 500px;
+            height: 400px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            opacity: 0.2;
+            transition: all 0.5s ease;
+        }
+        .wireframe-float iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .wireframe-float:hover {
+            opacity: 0.4;
+            transform: scale(1.02);
+        }
+        
         /* Pre-AI Era */
         .era-pre-ai {
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             color: white;
         }
-        .era-pre-ai .era-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        .era-pre-ai .era-text {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        .era-pre-ai .era-text h2 {
-            font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem;
-        }
-        .era-pre-ai .era-text p {
-            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem;
-            max-width: 600px;
-        }
-        .era-pre-ai .wireframe-container {
-            width: 100%;
-            height: 70vh;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        .era-pre-ai .wireframe-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+                 .era-pre-ai .wireframe-float:nth-child(1) {
+             top: 5%; left: 5%;
+             animation: float1 15s ease-in-out infinite;
+         }
+         .era-pre-ai .wireframe-float:nth-child(2) {
+             top: 25%; right: 5%;
+             animation: float2 18s ease-in-out infinite;
+         }
+         .era-pre-ai .wireframe-float:nth-child(3) {
+             bottom: 5%; left: 35%;
+             animation: float3 20s ease-in-out infinite;
+         }
         
         /* AI Era */
         .era-ai {
             background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
             color: white;
         }
-        .era-ai .era-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        .era-ai .era-text {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        .era-ai .era-text h2 {
-            font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem;
-        }
-        .era-ai .era-text p {
-            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem;
-            max-width: 600px;
-        }
-        .era-ai .wireframe-container {
-            width: 100%;
-            height: 70vh;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        .era-ai .wireframe-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+                 .era-ai .wireframe-float:nth-child(1) {
+             top: 5%; right: 5%;
+             animation: float1 16s ease-in-out infinite;
+         }
+         .era-ai .wireframe-float:nth-child(2) {
+             top: 30%; left: 5%;
+             animation: float2 19s ease-in-out infinite;
+         }
+         .era-ai .wireframe-float:nth-child(3) {
+             bottom: 5%; right: 35%;
+             animation: float3 22s ease-in-out infinite;
+         }
         
         /* Post-AI Era */
         .era-post-ai {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
         }
-        .era-post-ai .era-content {
+                 .era-post-ai .wireframe-float:nth-child(1) {
+             top: 5%; left: 5%;
+             animation: float1 17s ease-in-out infinite;
+         }
+         .era-post-ai .wireframe-float:nth-child(2) {
+             top: 25%; right: 5%;
+             animation: float2 21s ease-in-out infinite;
+         }
+         .era-post-ai .wireframe-float:nth-child(3) {
+             bottom: 5%; left: 35%;
+             animation: float3 25s ease-in-out infinite;
+         }
+        
+                 /* Floating Animations */
+         @keyframes float1 {
+             0%, 100% { transform: translateY(0px) rotate(0deg); }
+             50% { transform: translateY(-30px) rotate(3deg); }
+         }
+         @keyframes float2 {
+             0%, 100% { transform: translateY(0px) rotate(0deg); }
+             50% { transform: translateY(-25px) rotate(-2deg); }
+         }
+         @keyframes float3 {
+             0%, 100% { transform: translateY(0px) rotate(0deg); }
+             50% { transform: translateY(-35px) rotate(2deg); }
+         }
+        
+        /* Foreground Content */
+        .era-content {
+            position: relative;
+            z-index: 10;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             height: 100vh;
-            max-width: 1400px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 0 2rem;
-        }
-        .era-post-ai .era-text {
             text-align: center;
-            margin-bottom: 3rem;
         }
-        .era-post-ai .era-text h2 {
-            font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem;
+        .era-text h2 {
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 2rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
         }
-        .era-post-ai .era-text p {
-            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem;
-            max-width: 600px;
+        .era-text p {
+            font-size: 1.3rem; opacity: 0.9; margin-bottom: 1.5rem;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
-        .era-post-ai .wireframe-container {
-            width: 100%;
-            height: 70vh;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
+        .era-achievements {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
         }
-        .era-post-ai .wireframe-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        .achievement-item {
+            display: flex; align-items: center; gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .achievement-icon {
+            width: 24px; height: 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
         }
         
         /* Stats Section */
@@ -250,13 +268,13 @@
             color: #93c5fd;
         }
         
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.5rem; }
-            .era-text h2 { font-size: 2.5rem; }
-            .wireframe-container { height: 50vh; }
-            .nav-links { display: none; }
-        }
+                 /* Responsive */
+         @media (max-width: 768px) {
+             .hero-title { font-size: 2.5rem; }
+             .era-text h2 { font-size: 2.5rem; }
+             .wireframe-float { width: 300px; height: 250px; }
+             .nav-links { display: none; }
+         }
     </style>
 </head>
 <body>
@@ -280,7 +298,7 @@
             <h2 class="hero-subtitle">Technology Evolution Through Eras</h2>
             <p class="hero-description">
                 From manual systems to autonomous intelligence. 
-                Experience the complete journey through interactive wireframes.
+                Experience the complete journey through floating wireframes.
             </p>
         </div>
         <div class="scroll-indicator">Scroll to explore</div>
@@ -288,6 +306,17 @@
 
     <!-- Pre-AI Era Section -->
     <section class="era-section era-pre-ai" id="pre-ai">
+        <div class="floating-wireframes">
+            <div class="wireframe-float">
+                <iframe src="wireframes/pre-ai-era/chrome-browser.html"></iframe>
+            </div>
+            <div class="wireframe-float">
+                <iframe src="wireframes/pre-ai-era/vscode.html"></iframe>
+            </div>
+            <div class="wireframe-float">
+                <iframe src="wireframes/pre-ai-era/database.html"></iframe>
+            </div>
+        </div>
         <div class="era-content">
             <div class="era-text">
                 <h2>Pre-AI Era</h2>
@@ -299,15 +328,37 @@
                     Built offline-first mobile platforms serving 500+ field engineers with 100% task continuity, 
                     reducing support tickets by 60% and enabling $2M+ in rural contracts.
                 </p>
-            </div>
-            <div class="wireframe-container">
-                <iframe src="wireframes/pre-ai-era/chrome-browser.html"></iframe>
+                <div class="era-achievements">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>Offline-first mobile platform serving 500+ field engineers</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>100% task continuity in zero-connectivity environments</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>60% reduction in support tickets</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- AI Era Section -->
     <section class="era-section era-ai" id="ai">
+        <div class="floating-wireframes">
+            <div class="wireframe-float">
+                <iframe src="wireframes/ai-era/chatgpt.html"></iframe>
+            </div>
+            <div class="wireframe-float">
+                <iframe src="wireframes/ai-era/vscode-cursor.html"></iframe>
+            </div>
+            <div class="wireframe-float">
+                <iframe src="wireframes/ai-era/vector-database.html"></iframe>
+            </div>
+        </div>
         <div class="era-content">
             <div class="era-text">
                 <h2>AI Era</h2>
@@ -319,15 +370,37 @@
                     Architected semantic search engine for clinical research using multilingual-e5-large embeddings 
                     and HNSW indexing, achieving <150ms query latency across 50K+ documents with 90% response time improvement.
                 </p>
-            </div>
-            <div class="wireframe-container">
-                <iframe src="wireframes/ai-era/chatgpt.html"></iframe>
+                <div class="era-achievements">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>Semantic search engine processing 50K+ documents</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>90% response time improvement with <150ms latency</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>AI-powered interview prep platform (LeetSpace)</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Post-AI Era Section -->
     <section class="era-section era-post-ai" id="post-ai">
+        <div class="floating-wireframes">
+            <div class="wireframe-float">
+                <iframe src="wireframes/post-ai-era/agent-os.html"></iframe>
+            </div>
+            <div class="wireframe-float">
+                <iframe src="wireframes/post-ai-era/spec-to-product-studio.html"></iframe>
+            </div>
+            <div class="wireframe-float">
+                <iframe src="wireframes/post-ai-era/unified-multimodal-memory.html"></iframe>
+            </div>
+        </div>
         <div class="era-content">
             <div class="era-text">
                 <h2>Post-AI Era</h2>
@@ -339,9 +412,20 @@
                     Designing the next evolution: Agent OS for autonomous computing, VSCode-NoCode for natural language programming, 
                     and Memory Database for universal multimodal memory.
                 </p>
-            </div>
-            <div class="wireframe-container">
-                <iframe src="wireframes/post-ai-era/agent-os.html"></iframe>
+                <div class="era-achievements">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>Agent OS - Fully autonomous operating system</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>VSCode-NoCode - Natural language replaces code</div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">✓</div>
+                        <div>Memory Database - Universal multimodal memory</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -403,6 +487,18 @@
             } else {
                 nav.style.background = 'rgba(0,0,0,0.8)';
             }
+        });
+
+        // Parallax effect for floating wireframes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const wireframes = document.querySelectorAll('.wireframe-float');
+            
+            wireframes.forEach((wireframe, index) => {
+                const speed = 0.5 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                wireframe.style.transform = `translateY(${yPos}px)`;
+            });
         });
     </script>
 </body>
